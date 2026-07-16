@@ -1,0 +1,24 @@
+## .NET
+bin/
+obj/
+out/
+
+## Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+## Test results
+TestResults/
+*.trx
+
+## Environment / secrets
+.env
+*.env
+appsettings.*.local.json
+
+## OS
+.DS_Store
+Thumbs.db
