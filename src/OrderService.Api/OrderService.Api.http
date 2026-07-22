@@ -1,6 +1,45 @@
-@OrderService.Api_HostAddress = http://localhost:5107
+@host = http://localhost:5107
+@token = paste-login-token-here
+@productId = 10000000-0000-0000-0000-000000000002
+@orderId = paste-order-id-here
 
-GET {{OrderService.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register a customer
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "email": "customer@example.com",
+  "password": "CustomerPassword123!"
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "CustomerPassword123!"
+}
+
+### List products
+GET {{host}}/api/products
+
+### Place an order
+POST {{host}}/api/orders
+Authorization: Bearer {{token}}
+Idempotency-Key: example-order-001
+Content-Type: application/json
+
+{
+  "items": [
+    { "productId": "{{productId}}", "quantity": 2 }
+  ]
+}
+
+### List own orders
+GET {{host}}/api/orders?page=1&pageSize=20&sortBy=createdAt&sortDirection=desc
+Authorization: Bearer {{token}}
+
+### Cancel an order
+POST {{host}}/api/orders/{{orderId}}/cancel
+Authorization: Bearer {{token}}
